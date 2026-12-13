@@ -112,27 +112,8 @@ bool Objeto::intersectar(const Raio& raio, double tMin, double tMax, Acerto& ace
         acerto.u = al.u;
         acerto.v = al.v;
         acerto.material = p.material ? p.material : material;
-        acerto.emissivaSemSombra = !projetaSombra;
     }
     return achou;
-}
-
-std::unique_ptr<Objeto> Objeto::clonar() const {
-    std::unique_ptr<Objeto> c(new Objeto());
-    c->nome = nome;
-    c->material = material;
-    c->transformacao = transformacao;
-    c->transformacaoInicial = transformacao;
-    c->projetaSombra = projetaSombra;
-    for (const Parte& p : partes) {
-        Parte np;
-        np.forma = p.forma->clonar();
-        np.base = p.base;
-        np.material = p.material;
-        c->partes.push_back(std::move(np));
-    }
-    c->atualizar();
-    return c;
 }
 
 std::string Objeto::resumoPartes() const {

@@ -51,30 +51,9 @@ void Malha::adicionarCaixa(const Vec3& mn, const Vec3& mx, double s) {
                   W(mn.z), V(mn.y), W(mx.z), V(mn.y), W(mx.z), V(mx.y), W(mn.z), V(mx.y));
 }
 
-// Teste rápido "raio x caixa" (método das placas / slabs) para descartar a malha toda
-bool Malha::raioTocaCaixa(const Raio& r, double tMax) const {
-    double t0 = 0, t1 = tMax;
-    for (int i = 0; i < 3; i++) {
-        double o = r.origem[i], d = r.direcao[i];
-        double lo = cxMin[i], hi = cxMax[i];
-        if (std::fabs(d) < 1e-14) {
-            if (o < lo || o > hi) return false;
-            continue;
-        }
-        double ta = (lo - o) / d, tb = (hi - o) / d;
-        if (ta > tb) { double tmp = ta; ta = tb; tb = tmp; }
-        t0 = std::fmax(t0, ta);
-        t1 = std::fmin(t1, tb);
-        if (t0 > t1) return false;
-    }
-    return true;
-}
-
 // Interseção raio-triângulo de Möller-Trumbore:
 //   O + tD = (1-β-γ)A + βB + γC
 bool Malha::intersectar(const Raio& r, double tMin, double tMax, AcertoLocal& a) const {
-    if (triangulos.empty() || !raioTocaCaixa(r, tMax)) return false;
-
     bool achou = false;
     double melhor = tMax;
     for (const Triangulo& tri : triangulos) {

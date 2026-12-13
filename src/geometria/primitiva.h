@@ -40,9 +40,6 @@ public:
 
     // Caixa alinhada aos eixos que envolve a forma (espaço local)
     virtual void caixaLocal(Vec3& minimo, Vec3& maximo) const = 0;
-
-    // Cópia independente (usada ao duplicar objetos)
-    virtual std::unique_ptr<Primitiva> clonar() const = 0;
 };
 
 } // namespace cg

@@ -31,7 +31,6 @@ struct Acerto {
     double u = 0, v = 0;
     const Material* material = nullptr;
     int indiceObjeto = -1;
-    bool emissivaSemSombra = false;
 };
 
 struct Parte {
@@ -72,7 +71,6 @@ public:
     bool intersectar(const Raio& raio, double tMin, double tMax, Acerto& acerto) const;
     bool raioTocaCaixa(const Raio& raio, double tMax) const;
 
-    std::unique_ptr<Objeto> clonar() const;
     std::string resumoPartes() const;   // ex.: "2 Cilindro, 1 Cone, 1 Esfera"
 
 private:

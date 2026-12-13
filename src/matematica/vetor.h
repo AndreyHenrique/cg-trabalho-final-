@@ -30,8 +30,6 @@ struct Vec3 {
     Vec3 operator/(double s) const      { return Vec3(x / s, y / s, z / s); }
 
     Vec3& operator+=(const Vec3& o) { x += o.x; y += o.y; z += o.z; return *this; }
-    Vec3& operator-=(const Vec3& o) { x -= o.x; y -= o.y; z -= o.z; return *this; }
-    Vec3& operator*=(double s)      { x *= s; y *= s; z *= s; return *this; }
 
     double operator[](int i) const { return i == 0 ? x : (i == 1 ? y : z); }
 };

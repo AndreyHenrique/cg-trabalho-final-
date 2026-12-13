@@ -13,7 +13,6 @@ public:
     const char* tipo() const override { return "Cone"; }
     bool intersectar(const Raio& r, double tMin, double tMax, AcertoLocal& a) const override;
     void caixaLocal(Vec3& mn, Vec3& mx) const override;
-    std::unique_ptr<Primitiva> clonar() const override { return std::unique_ptr<Primitiva>(new Cone(*this)); }
 };
 
 } // namespace cg
