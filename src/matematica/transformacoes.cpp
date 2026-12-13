@@ -60,7 +60,7 @@ Mat4 rotacaoEixo(Eixo eixo, double graus) {
 }
 
 // ---------------------------------------------------------------------------
-//  Método 1: mudança de sistema de coordenadas
+//  Rotação em eixo arbitrário por mudança de sistema de coordenadas
 //
 //  1) Monta uma base ortonormal (u, v, w) com w = direção do eixo.
 //  2) B = matriz cujas LINHAS são u, v, w: leva do mundo para a base (u,v,w).
@@ -68,7 +68,7 @@ Mat4 rotacaoEixo(Eixo eixo, double graus) {
 //  3) Gira em torno de z e volta:  R = Bᵀ * Rz(θ) * B   (Bᵀ = B⁻¹, pois B é ortonormal)
 //  4) Como o eixo passa por 'ponto':  M = T(ponto) * R * T(-ponto)
 // ---------------------------------------------------------------------------
-Mat4 rotacaoArbitrariaMudancaDeBase(const Vec3& ponto, const Vec3& direcao, double graus) {
+Mat4 rotacaoArbitraria(const Vec3& ponto, const Vec3& direcao, double graus) {
     Vec3 w = normalizar(direcao);
     // escolhe um vetor auxiliar que não seja paralelo a w
     Vec3 aux = (std::fabs(w.x) < 0.9) ? Vec3(1, 0, 0) : Vec3(0, 1, 0);
@@ -82,14 +82,6 @@ Mat4 rotacaoArbitrariaMudancaDeBase(const Vec3& ponto, const Vec3& direcao, doub
 
     Mat4 R = B.transposta() * rotacaoZ(graus) * B;
     return translacao(ponto) * R * translacao(-ponto);
-}
-
-// ---------------------------------------------------------------------------
-//  Método 2: quatérnio  q = (cos θ/2, sen θ/2 · u)
-// ---------------------------------------------------------------------------
-Mat4 rotacaoArbitrariaQuaternio(const Vec3& ponto, const Vec3& direcao, double graus) {
-    Quaternio q = Quaternio::deEixoAngulo(direcao, graus);
-    return translacao(ponto) * q.paraMatriz() * translacao(-ponto);
 }
 
 Mat4 cisalhamento(Eixo afetado, Eixo referencia, double anguloGraus) {
@@ -126,7 +118,7 @@ Mat4 alinharEixoYCom(const Vec3& direcao) {
     if (c < -0.999999) return rotacaoX(180);         // sentido oposto
     Vec3 eixo = produtoVetorial(y, d);
     double graus = radianosParaGraus(std::acos(c));
-    return Quaternio::deEixoAngulo(eixo, graus).paraMatriz();
+    return rotacaoArbitraria(Vec3(), eixo, graus);
 }
 
 } // namespace cg

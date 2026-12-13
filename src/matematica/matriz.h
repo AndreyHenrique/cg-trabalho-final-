@@ -16,7 +16,6 @@ struct Mat4 {
     double m[4][4];   // m[linha][coluna]
 
     Mat4();                        // começa como identidade
-    static Mat4 identidade();
 
     Mat4 operator*(const Mat4& o) const;
 
@@ -24,8 +23,7 @@ struct Mat4 {
     Vec3 aplicarEmVetor(const Vec3& v) const;    // usa w = 0
 
     Mat4 transposta() const;
-    Mat4 inversa() const;                        // inversa geral (cofatores)
-    double determinante() const;
+    Mat4 inversa() const;                        // para transformações afins
 };
 
 } // namespace cg

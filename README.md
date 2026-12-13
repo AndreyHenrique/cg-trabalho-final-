@@ -21,16 +21,6 @@ Pelo terminal, na pasta do projeto:
 .\executar.bat
 ```
 
-> Com um MinGW mais novo (MinGW-w64, por exemplo o WinLibs: `winget install BrechtSanders.WinLibs.POSIX.UCRT`), o render usa todos os núcleos do processador e fica várias vezes mais rápido. Com o MinGW antigo também funciona, só que usando um núcleo.
-
-### Gerar a imagem sem abrir a janela
-
-```powershell
-.\xadrez.exe --salvar renders/minha_imagem.png --camera 3 --aa
-```
-
-Opções: `--camera padrao|1|2|3` (1, 2 ou 3 pontos de fuga), `--projecao perspectiva|ortografica|obliqua`, `--aa` (antisserrilhamento), `--tamanho 800`.
-
 ## Como usar o programa
 
 ![Interface](docs/imagens/interface.png)
@@ -41,15 +31,14 @@ Opções: `--camera padrao|1|2|3` (1, 2 ou 3 pontos de fuga), `--projecao perspe
 | Mover a peça uma casa | Setas do teclado |
 | Subir/descer a peça | PageUp / PageDown |
 | Zoom in/out | Roda do mouse sobre a imagem, ou os botões na aba Câmera |
-| Tirar a seleção | Esc |
 
 Abas do painel:
 
-- **Objeto**: material do objeto selecionado e as transformações (translação, rotação em X/Y/Z ou em eixo arbitrário por mudança de base ou quatérnio, escala, cisalhamento, espelho). Clique em **APLICAR TRANSFORMAÇÃO**; a matriz usada aparece embaixo. Há também botões para restaurar, duplicar e remover.
+- **Objeto**: material do objeto selecionado e as transformações (translação, rotação em X/Y/Z ou em eixo arbitrário, escala, cisalhamento, espelho). Clique em **APLICAR TRANSFORMAÇÃO**; a matriz usada aparece embaixo. **Restaurar objeto** desfaz tudo.
 - **Câmera**: eye, at, up, distância focal `d` e a janela `xmin, xmax, ymin, ymax`.
 - **Projeção**: perspectiva, ortográfica ou oblíqua, e câmeras prontas com 1, 2 e 3 pontos de fuga.
-- **Luzes**: liga/desliga e ajusta a luz ambiente, a spot, a pontual e a direcional.
-- **Cena**: sombras, antisserrilhamento, **salvar PNG** (vai para `renders/`), restaurar a cena e a checagem dos requisitos.
+- **Luzes**: liga/desliga cada luz (ambiente, spot, pontual e direcional) e ajusta a abertura do spot, a posição da pontual e a direção da direcional.
+- **Cena**: sombras, antisserrilhamento, **salvar PNG** (vai para `renders/`), restaurar a cena e checar o 1º octante.
 
 A imagem aparece primeiro em baixa resolução e depois é refinada. Espere aparecer **"Pronto"** (em verde) antes de salvar.
 
@@ -61,7 +50,7 @@ A imagem aparece primeiro em baixa resolução e depois é refinada. Espere apar
 | Entender como a cor de um pixel é calculada (Phong + sombra) | `src/render/raycaster.cpp` |
 | Ver como os raios saem da câmera (perspectiva/orto/oblíqua) | `src/camera/camera.cpp` |
 | Ver a interseção raio x esfera/cilindro/cone/malha | `src/geometria/` |
-| Ver as matrizes de transformação e o quatérnio | `src/matematica/transformacoes.cpp`, `src/matematica/quaternio.cpp` |
+| Ver as matrizes de transformação | `src/matematica/transformacoes.cpp` |
 | Mexer na interface | `src/ui/interface.cpp` |
 
 O guia [docs/requisitos.md](docs/requisitos.md) liga **cada requisito do trabalho** ao código e diz como demonstrar cada um na apresentação.
@@ -70,7 +59,7 @@ O guia [docs/requisitos.md](docs/requisitos.md) liga **cada requisito do trabalh
 
 ```
 src/
-  matematica/   vetores, matrizes 4x4, quatérnios, transformações
+  matematica/   vetores, matrizes 4x4, transformações
   geometria/    esfera, cilindro, cone, malha (triângulos)
   cena/         cena, objetos, materiais, texturas e a cena do xadrez
   luzes/        luz ambiente, pontual, spot e direcional
@@ -80,7 +69,6 @@ src/
   main.cpp      ponto de entrada
 assets/
   texturas/     tabuleiro.png, madeira.png, piso.png
-ferramentas/    gerador das texturas (mingw32-make texturas)
 docs/           guia dos requisitos e imagens
 renders/        imagens salvas pelo programa
 bibliotecas/    raygui.h (já incluída) e raylib (baixada pelo configurar.bat)

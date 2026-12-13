@@ -30,8 +30,10 @@ public:
     bool sombrasLigadas = true;
 
     // ---- criação ----
-    Material* novoMaterial(const std::string& nome);
-    Textura* carregarTextura(const std::string& nome, const std::string& arquivo);
+    // 'cor' vale para ka e kd (com textura, use branco: a cor vem da imagem)
+    Material* novoMaterial(const std::string& nome, const Vec3& cor, const Vec3& ks, double brilho,
+                           const Textura* textura = nullptr);
+    Textura* carregarTextura(const std::string& arquivo);
     Objeto* novoObjeto(const std::string& nome, Material* material);
     template <class TipoLuz> TipoLuz* novaLuz(const std::string& nome) {
         TipoLuz* l = new TipoLuz();

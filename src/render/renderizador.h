@@ -1,12 +1,10 @@
 // ===========================================================================
 //  renderizador.h - Gera a imagem inteira, pixel a pixel, aos poucos.
 //
-//  Para a interface não travar, a imagem é feita em etapas:
-//    1ª passada: 1 raio a cada bloco de 4x4 pixels (prévia rápida)
-//    2ª passada: 1 raio por pixel (imagem final)
-//    3ª passada: (opcional) 4 raios por pixel = antisserrilhamento
+//  Para a interface não travar, a imagem é feita em duas etapas:
+//    etapa 0: prévia rápida, 1 raio a cada bloco de 4x4 pixels
+//    etapa 1: imagem final, 1 raio por pixel (ou 4, com antisserrilhamento)
 //  A cada quadro da janela, trabalhar() avança por alguns milissegundos.
-//  Se o compilador tiver std::thread, as linhas são divididas entre os núcleos.
 // ===========================================================================
 #pragma once
 
@@ -26,24 +24,13 @@ public:
     Renderizador(int largura, int altura);
 
     void reiniciar();               // chame sempre que a cena ou a câmera mudar
-    // Trabalha até 'segundos'; devolve true se a imagem ficou pronta agora.
-    bool trabalhar(const Cena& cena, const Camera& camera, double segundos);
-
-    bool concluido() const { return etapa >= totalEtapas(); }
-    float progresso() const;        // 0..1
-    double tempoTotal() const { return segundosGastos; }
-    static int numeroDeThreads();
-
-    // Renderiza a imagem inteira de uma vez (sem prévia)
-    void renderizarTudo(const Cena& cena, const Camera& camera);
+    void trabalhar(const Cena& cena, const Camera& camera, double segundos);
+    bool concluido() const { return etapa == 2; }
 
 private:
-    int etapa = 0;                  // 0 = prévia, 1 = final, 2 = antisserrilhamento
-    int linha = 0;
-    double segundosGastos = 0;
-
-    int totalEtapas() const { return antisserrilhamento ? 3 : 2; }
-    void renderizarLinha(const Cena& cena, const Camera& camera, int y);
+    int etapa = 0, linha = 0;       // onde o render parou
+    void linhaPrevia(const Cena& cena, const Camera& camera, int y);
+    void linhaFinal(const Cena& cena, const Camera& camera, int y);
 };
 
 } // namespace cg

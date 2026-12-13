@@ -16,13 +16,6 @@ Vec3 casa(char coluna, int linha) {
     return Vec3(x, ALTURA_TABULEIRO, z);
 }
 
-// Materiais usados pelas peças (preenchidos em montarCenaXadrez)
-struct MateriaisPecas {
-    Material* branco;
-    Material* preto;
-    Material* ouro;
-};
-
 enum TipoPeca { PEAO, TORRE, BISPO, RAINHA, REI };
 
 // Base comum a todas as peças: dois discos (cilindros) empilhados
@@ -97,64 +90,27 @@ void montarCenaXadrez(Cena& cena) {
     // =======================================================================
     //  TEXTURAS (imagens em assets/texturas; podem ser trocadas)
     // =======================================================================
-    Textura* texTabuleiro = cena.carregarTextura("Tabuleiro", "assets/texturas/tabuleiro.png");
-    Textura* texMadeira   = cena.carregarTextura("Madeira", "assets/texturas/madeira.png");
-    Textura* texPiso      = cena.carregarTextura("Piso", "assets/texturas/piso.png");
+    Textura* texTabuleiro = cena.carregarTextura("assets/texturas/tabuleiro.png");
+    Textura* texMadeira   = cena.carregarTextura("assets/texturas/madeira.png");
+    Textura* texPiso      = cena.carregarTextura("assets/texturas/piso.png");
 
     // =======================================================================
-    //  MATERIAIS  (ka, kd, ks, brilho)
+    //  MATERIAIS  (nome, cor = ka = kd, ks, brilho, textura)
     // =======================================================================
-    Material* marfim = cena.novoMaterial("Marfim");
-    marfim->ka = marfim->kd = Vec3(0.92, 0.88, 0.78);
-    marfim->ks = Vec3(0.6, 0.6, 0.6);  marfim->brilho = 60;
-
-    Material* ebano = cena.novoMaterial("Ébano");
-    ebano->ka = ebano->kd = Vec3(0.07, 0.06, 0.06);
-    ebano->ks = Vec3(0.8, 0.8, 0.8);   ebano->brilho = 90;
-
-    Material* ouro = cena.novoMaterial("Ouro");
-    ouro->ka = ouro->kd = Vec3(0.85, 0.62, 0.20);
-    ouro->ks = Vec3(1.0, 0.85, 0.5);   ouro->brilho = 100;
-
-    Material* madeira = cena.novoMaterial("Madeira (textura)");
-    madeira->ka = Vec3(1, 1, 1);       madeira->textura = texMadeira;
-    madeira->ks = Vec3(0.25, 0.22, 0.2); madeira->brilho = 30;
-
-    Material* tabuleiro = cena.novoMaterial("Tabuleiro (textura)");
-    tabuleiro->ka = Vec3(1, 1, 1);     tabuleiro->textura = texTabuleiro;
-    tabuleiro->ks = Vec3(0.35, 0.35, 0.35); tabuleiro->brilho = 60;
-
-    Material* piso = cena.novoMaterial("Piso (textura)");
-    piso->ka = Vec3(1, 1, 1);          piso->textura = texPiso;
-    piso->ks = Vec3(0.15, 0.15, 0.15); piso->brilho = 15;
-
-    Material* metalVerde = cena.novoMaterial("Metal verde");
-    metalVerde->ka = metalVerde->kd = Vec3(0.06, 0.30, 0.18);
-    metalVerde->ks = Vec3(0.7, 0.8, 0.7); metalVerde->brilho = 45;
-
-    Material* metalEscuro = cena.novoMaterial("Metal escuro");
-    metalEscuro->ka = metalEscuro->kd = Vec3(0.1, 0.1, 0.1);
-    metalEscuro->ks = Vec3(0.5, 0.5, 0.5); metalEscuro->brilho = 30;
-
-    Material* nogueira = cena.novoMaterial("Nogueira");
-    nogueira->ka = nogueira->kd = Vec3(0.26, 0.14, 0.08);
-    nogueira->ks = Vec3(0.3, 0.3, 0.3); nogueira->brilho = 40;
-
-    Material* creme = cena.novoMaterial("Creme");
-    creme->ka = creme->kd = Vec3(0.93, 0.91, 0.85);
-    creme->ks = Vec3(0.4, 0.4, 0.4);   creme->brilho = 60;
-
-    Material* vermelho = cena.novoMaterial("Plástico vermelho");
-    vermelho->ka = vermelho->kd = Vec3(0.72, 0.08, 0.06);
-    vermelho->ks = Vec3(0.6, 0.6, 0.6); vermelho->brilho = 50;
-
-    Material* parede = cena.novoMaterial("Parede");
-    parede->ka = parede->kd = Vec3(0.42, 0.36, 0.30);
-    parede->ks = Vec3(0.05, 0.05, 0.05); parede->brilho = 5;
-
-    Material* lampada = cena.novoMaterial("Lâmpada (emissiva)");
-    lampada->ka = lampada->kd = Vec3(1.0, 0.95, 0.8);
-    lampada->ks = Vec3(0, 0, 0);
+    Vec3 branco(1, 1, 1);   // com textura, a cor vem da imagem
+    Material* marfim      = cena.novoMaterial("Marfim",  Vec3(0.92, 0.88, 0.78), Vec3(0.6, 0.6, 0.6), 60);
+    Material* ebano       = cena.novoMaterial("Ébano",   Vec3(0.07, 0.06, 0.06), Vec3(0.8, 0.8, 0.8), 90);
+    Material* ouro        = cena.novoMaterial("Ouro",    Vec3(0.85, 0.62, 0.20), Vec3(1.0, 0.85, 0.5), 100);
+    Material* madeira     = cena.novoMaterial("Madeira (textura)",   branco, Vec3(0.25, 0.22, 0.2), 30, texMadeira);
+    Material* tabuleiro   = cena.novoMaterial("Tabuleiro (textura)", branco, Vec3(0.35, 0.35, 0.35), 60, texTabuleiro);
+    Material* piso        = cena.novoMaterial("Piso (textura)",      branco, Vec3(0.15, 0.15, 0.15), 15, texPiso);
+    Material* metalVerde  = cena.novoMaterial("Metal verde",  Vec3(0.06, 0.30, 0.18), Vec3(0.7, 0.8, 0.7), 45);
+    Material* metalEscuro = cena.novoMaterial("Metal escuro", Vec3(0.1, 0.1, 0.1), Vec3(0.5, 0.5, 0.5), 30);
+    Material* nogueira    = cena.novoMaterial("Nogueira", Vec3(0.26, 0.14, 0.08), Vec3(0.3, 0.3, 0.3), 40);
+    Material* creme       = cena.novoMaterial("Creme",    Vec3(0.93, 0.91, 0.85), Vec3(0.4, 0.4, 0.4), 60);
+    Material* vermelho    = cena.novoMaterial("Plástico vermelho", Vec3(0.72, 0.08, 0.06), Vec3(0.6, 0.6, 0.6), 50);
+    Material* parede      = cena.novoMaterial("Parede",   Vec3(0.42, 0.36, 0.30), Vec3(0.05, 0.05, 0.05), 5);
+    Material* lampada     = cena.novoMaterial("Lâmpada (emissiva)", Vec3(1.0, 0.95, 0.8), Vec3(0, 0, 0), 20);
     lampada->emissao = Vec3(1.0, 0.92, 0.7);
 
     // =======================================================================
@@ -232,7 +188,7 @@ void montarCenaXadrez(Cena& cena) {
     {
         Vec3 p(15.6, ALTURA_TAMPO, 14.6);
         Objeto* capturado = criarPeca(cena, PEAO, "Peão preto capturado", p, ebano, ouro);
-        capturado->aplicar(rotacaoArbitrariaQuaternio(p + Vec3(0, 0.34, 0), Vec3(1, 0, -1), 90));
+        capturado->aplicar(rotacaoArbitraria(p + Vec3(0, 0.34, 0), Vec3(1, 0, -1), 90));
     }
 
     // =======================================================================

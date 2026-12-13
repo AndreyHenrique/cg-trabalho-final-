@@ -24,7 +24,6 @@ public:
     const char* tipo() const override { return "Malha"; }
     bool intersectar(const Raio& r, double tMin, double tMax, AcertoLocal& a) const override;
     void caixaLocal(Vec3& mn, Vec3& mx) const override;
-    std::unique_ptr<Primitiva> clonar() const override { return std::unique_ptr<Primitiva>(new Malha(*this)); }
 
     void adicionarTriangulo(const Triangulo& t);
 
@@ -33,11 +32,8 @@ public:
     // (a imagem inteira cobre um quadrado de lado 'tamanhoTextura').
     void adicionarCaixa(const Vec3& minimo, const Vec3& maximo, double tamanhoTextura = 1.0);
 
-    int numeroDeVertices() const { return (int)triangulos.size() * 3; }
-
 private:
     Vec3 cxMin = Vec3(1e30, 1e30, 1e30), cxMax = Vec3(-1e30, -1e30, -1e30);
-    bool raioTocaCaixa(const Raio& r, double tMax) const;
 };
 
 } // namespace cg

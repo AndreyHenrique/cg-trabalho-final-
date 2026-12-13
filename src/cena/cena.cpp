@@ -5,16 +5,20 @@ namespace cg {
 // Distância mínima para evitar que o raio acerte a própria superfície de onde saiu
 static const double EPSILON = 1e-4;
 
-Material* Cena::novoMaterial(const std::string& nome) {
+Material* Cena::novoMaterial(const std::string& nome, const Vec3& cor, const Vec3& ks, double brilho,
+                             const Textura* textura) {
     Material* m = new Material();
     m->nome = nome;
+    m->ka = m->kd = cor;
+    m->ks = ks;
+    m->brilho = brilho;
+    m->textura = textura;
     materiais.push_back(std::unique_ptr<Material>(m));
     return m;
 }
 
-Textura* Cena::carregarTextura(const std::string& nome, const std::string& arquivo) {
+Textura* Cena::carregarTextura(const std::string& arquivo) {
     Textura* t = new Textura();
-    t->nome = nome;
     t->carregar(arquivo);
     texturas.push_back(std::unique_ptr<Textura>(t));
     return t;

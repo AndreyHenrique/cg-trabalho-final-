@@ -7,7 +7,6 @@
 #pragma once
 
 #include "matematica/matriz.h"
-#include "matematica/quaternio.h"
 
 namespace cg {
 
@@ -27,9 +26,8 @@ Mat4 rotacaoZ(double graus);
 Mat4 rotacaoEixo(Eixo eixo, double graus);
 
 // 1.4.2 Rotação em torno de um eixo arbitrário (reta que passa por 'ponto'
-// com direção 'direcao'), pelos dois métodos pedidos:
-Mat4 rotacaoArbitrariaMudancaDeBase(const Vec3& ponto, const Vec3& direcao, double graus);
-Mat4 rotacaoArbitrariaQuaternio(const Vec3& ponto, const Vec3& direcao, double graus);
+// com direção 'direcao'), pelo método da mudança de sistema de coordenadas
+Mat4 rotacaoArbitraria(const Vec3& ponto, const Vec3& direcao, double graus);
 
 // 1.4.4 Cisalhamento: coordenada 'afetado' += tg(ângulo) * coordenada 'referencia'
 // Ex.: cisalhamento(EIXO_X, EIXO_Y, 30) faz  x' = x + tg(30°)·y

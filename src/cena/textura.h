@@ -15,7 +15,6 @@ namespace cg {
 
 class Textura {
 public:
-    std::string nome;
     int largura = 0, altura = 0;
     std::vector<Vec3> pixels;     // cores 0..1, linha por linha
 
