@@ -1,6 +1,6 @@
 # cg-trabalho-final-
 
-Trabalho final de Computação Gráfica I (UFC): uma **mesa de xadrez** em uma sala, renderizada por um **ray caster feito por nós** em C++. A raylib só abre a janela, mostra a imagem e lê mouse/teclado. A imagem 3D é toda calculada pelo nosso código.
+Trabalho final de Computação Gráfica I (UFC): um **xeque-mate** em uma mesa de xadrez, renderizado por um **ray caster feito por nós** em C++. A raylib só abre a janela, mostra a imagem e lê mouse/teclado. A imagem 3D é toda calculada pelo nosso código.
 
 ![Cena padrão](docs/imagens/cena_padrao.png)
 
@@ -27,55 +27,54 @@ Pelo terminal, na pasta do projeto:
 
 | Ação | Como |
 |---|---|
-| Selecionar um objeto (**pick**) | Clique nele na imagem. Ele ganha um contorno amarelo |
-| Mover a peça uma casa | Setas do teclado |
-| Subir/descer a peça | PageUp / PageDown |
-| Zoom in/out | Roda do mouse sobre a imagem, ou os botões na aba Câmera |
+| Selecionar um objeto (**pick**) | Clique nele na imagem (ele ganha um contorno amarelo) ou na lista da aba Cenário |
+| Digitar um valor | Clique no número, digite e aperte Enter. Tab vai para o próximo campo, Esc cancela |
+| Ajustar um valor | Botões **-** e **+**, ou arraste a barra |
+| Mover o objeto selecionado | Setas do teclado (uma casa); PageUp / PageDown sobem e descem |
+| Zoom in/out | Roda do mouse sobre a imagem |
 
-Abas do painel:
+Cada aba cobre um grupo de requisitos:
 
-- **Objeto**: material do objeto selecionado e as transformações (translação, rotação em X/Y/Z ou em eixo arbitrário, escala, cisalhamento, espelho). Clique em **APLICAR TRANSFORMAÇÃO**; a matriz usada aparece embaixo. **Restaurar objeto** desfaz tudo.
-- **Câmera**: eye, at, up, distância focal `d` e a janela `xmin, xmax, ymin, ymax`.
-- **Projeção**: perspectiva, ortográfica ou oblíqua, e câmeras prontas com 1, 2 e 3 pontos de fuga.
-- **Luzes**: liga/desliga cada luz (ambiente, spot, pontual e direcional) e ajusta a abertura do spot, a posição da pontual e a direção da direcional.
-- **Cena**: sombras, antisserrilhamento, **salvar PNG** (vai para `renders/`), restaurar a cena e checar o 1º octante.
+- **Cenário**: objetos, suas primitivas e seus materiais.
+- **Transformar**: translação, rotação, escala, cisalhamento e espelho. O objeto muda na hora, e **Restaurar objeto** volta todos os valores.
+- **Luzes**: pontual, spot, direcional, ambiente e sombra.
+- **Câmera**: eye, at, up, distância focal `d` e janela `xmin, xmax, ymin, ymax`.
+- **Projeção**: perspectiva (zoom e 1, 2 ou 3 pontos de fuga), ortográfica e oblíqua.
 
-A imagem aparece primeiro em baixa resolução e depois é refinada. Espere aparecer **"Pronto"** (em verde) antes de salvar.
-
-## Onde mexer no código
-
-| Quero... | Arquivo |
-|---|---|
-| Mudar a cena (peças, posições, materiais, luzes) | `src/cena/cena_xadrez.cpp` |
-| Entender como a cor de um pixel é calculada (Phong + sombra) | `src/render/raycaster.cpp` |
-| Ver como os raios saem da câmera (perspectiva/orto/oblíqua) | `src/camera/camera.cpp` |
-| Ver a interseção raio x esfera/cilindro/cone/malha | `src/geometria/` |
-| Ver as matrizes de transformação | `src/matematica/transformacoes.cpp` |
-| Mexer na interface | `src/ui/interface.cpp` |
-
-O guia [docs/requisitos.md](docs/requisitos.md) liga **cada requisito do trabalho** ao código e diz como demonstrar cada um na apresentação.
+**Salvar PNG** grava a imagem em `renders/` assim que ela ficar pronta, e **Restaurar tudo** volta a cena e a câmera ao início. Se um objeto sair do 1º octante, aparece um aviso vermelho embaixo da imagem.
 
 ## Estrutura
 
+As pastas seguem a numeração dos requisitos:
+
 ```
 src/
-  matematica/   vetores, matrizes 4x4, transformações
-  geometria/    esfera, cilindro, cone, malha (triângulos)
-  cena/         cena, objetos, materiais, texturas e a cena do xadrez
-  luzes/        luz ambiente, pontual, spot e direcional
-  camera/       câmera (eye, at, up, d, janela) e projeções
-  render/       ray casting, Phong, sombras, render progressivo
-  ui/           interface gráfica (raygui) e pick
-  main.cpp      ponto de entrada
-assets/
-  texturas/     tabuleiro.png, madeira.png, piso.png
-docs/           guia dos requisitos e imagens
-renders/        imagens salvas pelo programa
-bibliotecas/    raygui.h (já incluída) e raylib (baixada pelo configurar.bat)
+  1_cenario/
+    cena_xadrez.cpp    o que existe na cena (peças, posições, materiais, luzes)
+    cena.cpp           guarda os objetos; 1º octante
+    objetos/           esfera, cilindro, cone, malha
+    materiais/         material e textura
+    transformacoes/    translação, rotação, escala, cisalhamento, espelho
+    luzes/             pontual, spot, direcional e ambiente
+  2_camera/            eye, at, up, d e janela
+  3_projecoes/         perspectiva, ortográfica, oblíqua e pontos de fuga
+  4_sombra/            raio de sombra
+  5_interatividade/
+    pick.cpp           função de pick
+    interface/         janela, controles e um arquivo por aba
+  6_ray_casting/       cor de cada raio (Phong) e geração da imagem
+  matematica/          vetor, matriz 4x4 e raio
+  main.cpp             ponto de entrada
+assets/texturas/       tabuleiro.png
+docs/                  guia dos requisitos e imagens
+renders/               imagens salvas pelo programa
+bibliotecas/           raygui.h (já incluída) e raylib (baixada pelo configurar.bat)
 ```
+
+O guia [docs/requisitos.md](docs/requisitos.md) liga **cada requisito** ao código e diz como demonstrar cada um na apresentação.
 
 ## Problemas comuns
 
 - **"g++ não é reconhecido"**: o MinGW não está no PATH. Adicione `C:\MinGW\bin` (ou a pasta `bin` do seu MinGW) nas variáveis de ambiente.
-- **O tabuleiro aparece rosa e preto**: as texturas não foram achadas. Rode o programa a partir da pasta do projeto (o `executar.bat` já faz isso).
+- **O tabuleiro aparece rosa e preto**: a textura não foi achada. Rode o programa a partir da pasta do projeto (o `executar.bat` já faz isso).
 - **Erro de compilação na raylib**: apague a pasta `bibliotecas/raylib` e rode `configurar.bat` de novo.

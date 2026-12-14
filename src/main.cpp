@@ -1,28 +1,27 @@
 // ===========================================================================
-//  Trabalho final de Computação Gráfica I - "Mesa de Xadrez"
+//  Trabalho final de Computação Gráfica I - "Xeque-mate"
 //  Imagem gerada por ray casting próprio; raylib/raygui só para a janela.
 //
-//  Por onde começar a ler o código:
-//    1. src/cena/cena_xadrez.cpp   - o que existe na cena
-//    2. src/render/raycaster.cpp   - como a cor de cada pixel é calculada
-//    3. src/camera/camera.cpp      - como os raios são gerados
-//    4. src/geometria/*.cpp        - interseção raio x esfera/cilindro/cone/malha
-//    5. src/matematica/transformacoes.cpp - matrizes das transformações
-//    6. src/ui/interface.cpp       - a janela e os controles
+//  As pastas de src/ seguem os requisitos do trabalho:
+//    1_cenario/         objetos, materiais, textura, transformações e luzes
+//    2_camera/          eye, at, up, distância focal e janela
+//    3_projecoes/       perspectiva, ortográfica, oblíqua e pontos de fuga
+//    4_sombra/          raio de sombra
+//    5_interatividade/  pick e interface gráfica
+//    6_ray_casting/     cor de cada pixel (Phong) e geração da imagem
+//    matematica/        vetor, matriz 4x4 e raio, usados por todas as outras
 // ===========================================================================
 #include "raylib.h"
-#include "ui/interface.h"
+#include "5_interatividade/interface/interface.h"
 
 int main() {
-    InitWindow(1290, 700, "Mesa de Xadrez - Ray Casting (CG I)");
-    SetExitKey(KEY_NULL);           // Esc não fecha o programa sem querer
+    InitWindow(1290, 720, "Xeque-mate - Ray Casting (CG I)");
+    SetExitKey(KEY_NULL);           // Esc cancela a digitação, não fecha o programa
     SetTargetFPS(60);
-
-    cg::Aplicacao app;
-    app.iniciar();
-    while (!WindowShouldClose()) app.quadro();
-    app.finalizar();
-
+    {
+        cg::Interface programa;
+        while (!WindowShouldClose()) programa.quadro();
+    }                               // libera a interface antes de fechar a janela
     CloseWindow();
     return 0;
 }

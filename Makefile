@@ -1,5 +1,5 @@
 # ===========================================================================
-#  Makefile do projeto Mesa de Xadrez (ray casting)
+#  Makefile do projeto Xeque-mate (ray casting)
 #
 #  mingw32-make            compila o programa (xadrez.exe)
 #  mingw32-make limpar     apaga os executaveis
@@ -9,8 +9,8 @@
 
 CXX        = g++
 RAYLIB     = bibliotecas/raylib/src
-FONTES     = $(wildcard src/*.cpp) $(wildcard src/*/*.cpp)
-CABECALHOS = $(wildcard src/*/*.h)
+FONTES     = $(wildcard src/*.cpp src/*/*.cpp src/*/*/*.cpp)
+CABECALHOS = $(wildcard src/*/*.h src/*/*/*.h)
 # -isystem: avisos das bibliotecas de terceiros não aparecem, só os do nosso código
 CXXFLAGS   = -std=c++14 -O2 -Wall -Wextra -Isrc -isystem $(RAYLIB) -isystem bibliotecas/raygui
 

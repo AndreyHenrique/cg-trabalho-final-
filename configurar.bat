@@ -7,7 +7,7 @@ rem ==========================================================================
 setlocal
 cd /d "%~dp0"
 
-echo === Configurando o projeto Mesa de Xadrez ===
+echo === Configurando o projeto Xeque-mate ===
 
 where g++ >nul 2>nul
 if errorlevel 1 (

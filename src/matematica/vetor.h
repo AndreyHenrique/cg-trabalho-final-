@@ -15,7 +15,6 @@ namespace cg {
 constexpr double PI_CG = 3.14159265358979323846;
 
 inline double grausParaRadianos(double graus) { return graus * PI_CG / 180.0; }
-inline double radianosParaGraus(double rad)   { return rad * 180.0 / PI_CG; }
 
 struct Vec3 {
     double x = 0, y = 0, z = 0;
